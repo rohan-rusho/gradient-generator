@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Gradient Generator - Free Online Tool</title>
+<meta name="description" content="Build a CSS linear gradient from two colors and an angle, with code output.">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff1f2;color:#4c0519;margin:0;line-height:1.5;color-scheme:light}header{background:linear-gradient(135deg,#e11d48,#db2777);color:#ffffff;text-align:center;padding:36px 16px 28px;}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.92;max-width:560px;margin-left:auto;margin-right:auto}main{max-width:640px;margin:0 auto;padding:16px}.card{background:#ffffff;border:1px solid #fecdd3;border-radius:20px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}.card h2{margin-top:0;font-size:20px}label{display:block;font-weight:600;margin:14px 0 4px}input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{width:100%;padding:10px;border:1px solid #fda4af;border-radius:999px;font-size:16px;background:#ffffff;color:#4c0519}textarea{min-height:120px;resize:vertical}button{background:#e11d48;color:#ffffff;border:none;padding:12px 20px;border-radius:999px;font-size:16px;cursor:pointer;width:100%;margin-top:16px}button:hover{background:#be123c}button.secondary{background:#a8a29e;margin-top:8px}.result{margin-top:16px;background:#ffe4e6;border-left:4px solid #e11d48;padding:12px 16px;border-radius:999px}.result .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.result .row b{text-align:right}.output{white-space:pre-wrap;word-break:break-word;background:#fff1f2;border:1px solid #fecdd3;border-radius:999px;padding:12px;margin-top:12px;min-height:48px}.muted{color:#9f1239;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border:1px solid #fecdd3;padding:6px 8px;text-align:left}th{background:#ffe4e6}.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid9 button{margin-top:0}.big{font-size:28px;text-align:center;padding:16px 0}footer{text-align:center;color:#9f1239;font-size:14px;padding:24px 16px 32px}.swatch{height:60px;border-radius:999px;border:1px solid #fecdd3;margin-top:12px}.pill{display:inline-block;background:#ffe4e6;color:#9f1239;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}</style>
+</head>
+<body>
+<header><h1>CSS Gradient Generator</h1><p>Build a CSS linear gradient from two colors and an angle, with code output.</p></header>
+<main>
+<div class="card">
+<label for="c1">First color</label><input type="text" id="c1" value="#2563eb"><label for="c2">Second color</label><input type="text" id="c2" value="#7c3aed"><label for="angle">Angle (degrees)</label><input type="number" id="angle" value="135"><button id="goBtn" type="button">Generate gradient</button><div id="preview" style="height:120px;border-radius:8px;margin-top:12px"></div><div id="output" class="output">Result will appear here.</div><div id="swatch" class="swatch" style="display:none"></div>
+</div>
+<div class="card"><h2>About this tool</h2><p>Build a CSS linear gradient from two colors and an angle, with code output.</p><p class="muted">Free tool. Works offline in your browser. No sign-up needed.</p></div>
+</main>
+<footer><p>CSS Gradient Generator - Built with plain HTML, CSS and JavaScript.</p></footer>
+<script>
+
+function hexToRgb(h){ h = (h || '').replace('#',''); if (h.length === 3) h = h.split('').map(function(c){ return c + c; }).join(''); var n = parseInt(h, 16); if (isNaN(n)) return null; return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }; }
+function rgbToHex(r, g, b){ function p(x){ x = Math.max(0, Math.min(255, Math.round(x))); var s = x.toString(16); return s.length === 1 ? '0' + s : s; } return '#' + p(r) + p(g) + p(b); }
+function rgbToHsl(r, g, b){ r /= 255; g /= 255; b /= 255; var max = Math.max(r, g, b), min = Math.min(r, g, b), h = 0, s = 0, l = (max + min) / 2; if (max !== min) { var d = max - min; s = l > 0.5 ? d / (2 - max - min) : d / (max + min); if (max === r) h = (g - b) / d + (g < b ? 6 : 0); else if (max === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; } return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) }; }
+function hslToRgb(h, s, l){ h = ((h % 360) + 360) % 360; s /= 100; l /= 100; var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2, r = 0, g = 0, b = 0; if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; } return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255) }; }
+function luminance(rgb){ function f(c){ c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); } return 0.2126 * f(rgb.r) + 0.7152 * f(rgb.g) + 0.0722 * f(rgb.b); }
+
+function transform(c1, c2, angle){ return 'background: linear-gradient(' + angle + 'deg, ' + c1 + ', ' + c2 + ');'; }
+function run(){ var css = transform(document.getElementById('c1').value, document.getElementById('c2').value, document.getElementById('angle').value || 135); document.getElementById('output').textContent = css; document.getElementById('preview').style.background = 'linear-gradient(' + (document.getElementById('angle').value || 135) + 'deg, ' + document.getElementById('c1').value + ', ' + document.getElementById('c2').value + ')'; }
+document.getElementById('goBtn').addEventListener('click', run);
+globalThis.__tool = { kind: 'color', subtype: "gradient-generator", transform: (typeof transform === 'function' ? transform : undefined) };
+</script>
+</body>
+</html>
